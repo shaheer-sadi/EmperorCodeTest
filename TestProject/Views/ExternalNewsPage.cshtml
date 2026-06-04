@@ -6,7 +6,7 @@
 @{
     Layout = "master.cshtml";
 
-    var newsItems = await externalNewsService.FetchNewsItems(Model.SourceUrl);
+    var newsItems = await externalNewsService.GetNewsItems(Model.SourceUrl);
 
 }
 
