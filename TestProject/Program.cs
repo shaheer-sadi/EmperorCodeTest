@@ -1,3 +1,5 @@
+using TestProject.Services;
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.CreateUmbracoBuilder()
@@ -5,6 +7,8 @@ builder.CreateUmbracoBuilder()
     .AddWebsite()
     .AddComposers()
     .Build();
+
+builder.Services.AddSingleton<ExternalNewsService>();
 
 WebApplication app = builder.Build();
 

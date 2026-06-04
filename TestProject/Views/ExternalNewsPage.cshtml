@@ -1,8 +1,13 @@
-﻿@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels
+﻿@inject TestProject.Services.ExternalNewsService externalNewsService
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels
 @using Umbraco.Extensions
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ExternalNewsPage>
+
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ExternalNewsPage2>
 @{
     Layout = "master.cshtml";
+
+    var newsItems = await externalNewsService.FetchNewsItems(Model.SourceUrl);
+
 }
 
 @Html.Partial("~/Views/Partials/SectionHeader.cshtml")
@@ -16,52 +21,18 @@
       </article>
       <div class="news-container">
 
-        <article class="news-item">
-          <img src="/images/300.jpg" alt="Article Title">
-          <div class="news-content">
-            <h2>Article Title</h2>
-            <p class="date">12th November 2025</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus feugiat dolor. Cras turpis turpis...</p>
-            <a href="#" class="read-more">read more</a>
-          </div>
-        </article>
-        <article class="news-item">
-          <img src="/images/300.jpg" alt="Article Title">
-          <div class="news-content">
-            <h2>Article Title</h2>
-            <p class="date">12th November 2025</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus feugiat dolor. Cras turpis turpis...</p>
-            <a href="#" class="read-more">read more</a>
-          </div>
-        </article>
-        <article class="news-item">
-          <img src="/images/300.jpg" alt="Article Title">
-          <div class="news-content">
-            <h2>Article Title</h2>
-            <p class="date">12th November 2025</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus feugiat dolor. Cras turpis turpis...</p>
-            <a href="#" class="read-more">read more</a>
-          </div>
-        </article>
-        <article class="news-item">
-          <img src="/images/300.jpg" alt="Article Title">
-          <div class="news-content">
-            <h2>Article Title</h2>
-            <p class="date">12th November 2025</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus feugiat dolor. Cras turpis turpis...</p>
-            <a href="#" class="read-more">read more</a>
-          </div>
-        </article>
-        <article class="news-item">
-          <img src="/images/300.jpg" alt="Article Title">
-          <div class="news-content">
-            <h2>Article Title</h2>
-            <p class="date">12th November 2025</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus feugiat dolor. Cras turpis turpis...</p>
-            <a href="#" class="read-more">read more</a>
-          </div>
-        </article>
-
+                @foreach (var newsItem in newsItems)
+                {
+                    <article class="news-item">
+                      <img src="@newsItem.Image" alt="Article Title">
+                      <div class="news-content">
+                        <h2>@newsItem.Title</h2>
+                        <p class="date">@newsItem.Date.ToString("dd MMMM yyyy")</p>
+                        <p>@TruncateText(newsItem.Description, 100) </p>
+                        <a href="@newsItem.Link" class="read-more">read more</a>
+                      </div>
+                    </article>
+                }
       </div>
     </div>
   </div>
@@ -70,3 +41,11 @@
 
 <link rel="stylesheet" href="@Url.Content("~/css/umbraco-starterkit-blockgrid.css")" />
 <link rel="stylesheet" href="@Url.Content("~/css/newslist.css")" />
+
+
+@functions {
+    string TruncateText(string text, int maxLength)
+    {
+        return text.Length > maxLength ? text.Substring(0, maxLength) + "...": text;
+    }
+}
